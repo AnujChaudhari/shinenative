@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShineNative | Discover Your Dream Property</title>
+    <meta name="description" content="Premium real estate property listings. Modern living, luxury villas, and smart apartments by ShineNative.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#F5F5F7',
+                        accent: '#0071E3',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'apple': '18px',
+                        'apple-lg': '24px',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        body {
+            background-color: #ffffff;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-nav {
+            background: var(--glass-bg);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .apple-gradient {
+            background: linear-gradient(135deg, #0071E3 0%, #003366 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(180deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .property-image {
+            transition: transform 0.7s scale(1.05);
+        }
+
+        .glass-card:hover .property-image {
+            transform: scale(1.08);
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+
+        .floating-wa {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="font-sans text-[#1d1d1f]">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 w-full z-50 h-16 flex items-center">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-tight text-primary">SHINENATIVE</a>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#home" class="hover:text-accent transition-colors">Home</a>
+                <a href="#properties" class="hover:text-accent transition-colors">Properties</a>
+                <a href="#about" class="hover:text-accent transition-colors">About</a>
+                <a href="#contact" class="hover:text-accent transition-colors">Contact</a>
+            </div>
+
+            <a href="https://wa.me/917574002596?text=Hello%20ShineNative%20Team,%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" class="bg-primary text-white px-5 py-2 rounded-full text-xs font-semibold hover:bg-accent transition-all">
+                Chat on WhatsApp
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 overflow-hidden min-h-screen flex items-center">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-10" alt="Hero Background">
+            <div class="absolute inset-0 bg-gradient-to-b from-white via-transparent to-white"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-gradient mb-6 reveal">
+                Discover Your <br> Dream Property
+            </h1>
+            <p class="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 reveal" style="transition-delay: 200ms;">
+                Explore premium properties carefully selected for modern living. ShineNative brings you the finest listings in India's most vibrant cities.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 reveal" style="transition-delay: 400ms;">
+                <a href="#properties" class="w-full sm:w-auto bg-primary text-white px-10 py-4 rounded-apple-lg font-medium hover:bg-accent transition-all shadow-lg shadow-blue-900/10">
+                    View Properties
+                </a>
+                <a href="https://wa.me/917574002596" class="w-full sm:w-auto bg-white border border-gray-200 px-10 py-4 rounded-apple-lg font-medium hover:bg-gray-50 transition-all">
+                    Consult an Agent
+                </a>
+            </div>
+            
+            <div class="mt-24 animate-bounce opacity-40">
+                <i data-lucide="chevron-down" class="mx-auto"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Grid -->
+    <section id="properties" class="py-24 bg-secondary/50">
+        <div class="container mx-auto px-6">
+            <div class="mb-16 text-center reveal">
+                <h2 class="text-4xl font-bold mb-4 tracking-tight">Premium Listings</h2>
+                <p class="text-gray-500">Handpicked homes for the discerning buyer</p>
+            </div>
+
+            <div id="property-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Data injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="w-full lg:w-1/2 reveal">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-accent/5 rounded-apple-lg -z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Office" class="rounded-apple-lg shadow-2xl w-full h-[500px] object-cover">
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2 reveal" style="transition-delay: 200ms;">
+                    <span class="text-accent font-semibold tracking-wider text-sm uppercase mb-4 block">About ShineNative</span>
+                    <h2 class="text-4xl font-bold mb-6 tracking-tight">Luxury living redefined for the modern age.</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        ShineNative is a boutique real estate firm specializing in high-end properties across India's most sought-after locations. We believe that a home is more than just a place to live; it's an extension of your lifestyle.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">1500+</h3>
+                            <p class="text-gray-500 text-sm">Properties Sold</p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">10+</h3>
+                            <p class="text-gray-500 text-sm">Years Experience</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle-2" class="text-accent w-5 h-5"></i>
+                            Expert market analysis and valuations
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle-2" class="text-accent w-5 h-5"></i>
+                            Personalized property concierge services
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enquiry Form -->
+    <section class="py-24 bg-secondary">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="glass-card p-10 md:p-16 rounded-apple-lg shadow-2xl reveal">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Request a Consultation</h2>
+                    <p class="text-gray-500">Our experts will get back to you within 24 hours.</p>
+                </div>
+                
+                <form name="enquiry" method="POST" data-netlify="true" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium ml-1">Full Name</label>
+                        <input type="text" name="name" required class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/20 transition-all bg-white/50" placeholder="John Doe">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium ml-1">Phone Number</label>
+                        <input type="tel" name="phone" required class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/20 transition-all bg-white/50" placeholder="+91 00000 00000">
+                    </div>
+                    <div class="md:col-span-2 space-y-2">
+                        <label class="text-sm font-medium ml-1">Email Address</label>
+                        <input type="email" name="email" required class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/20 transition-all bg-white/50" placeholder="john@example.com">
+                    </div>
+                    <div class="md:col-span-2 space-y-2">
+                        <label class="text-sm font-medium ml-1">Message</label>
+                        <textarea name="message" rows="4" class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/20 transition-all bg-white/50" placeholder="Tell us what you are looking for..."></textarea>
+                    </div>
+                    <div class="md:col-span-2 flex flex-col sm:flex-row gap-4 pt-4">
+                        <button type="submit" class="flex-1 apple-gradient text-white py-4 rounded-apple-lg font-semibold hover:shadow-xl transition-all">
+                            Send Enquiry
+                        </button>
+                        <a href="https://wa.me/917574002596" class="flex-1 bg-[#25D366] text-white py-4 rounded-apple-lg font-semibold text-center hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Send via WhatsApp
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+                <div class="lg:col-span-1 reveal">
+                    <h2 class="text-4xl font-bold mb-8 tracking-tight">Get in Touch</h2>
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-secondary p-3 rounded-xl text-primary">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">Call Us</p>
+                                <p class="font-semibold">+91 7574002596</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-secondary p-3 rounded-xl text-primary">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">Email Us</p>
+                                <p class="font-semibold">contact@shinenative.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-secondary p-3 rounded-xl text-primary">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">Our Office</p>
+                                <p class="font-semibold">12th Floor, Skyline Towers, Mumbai, Maharashtra 400001</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 reveal" style="transition-delay: 200ms;">
+                    <div class="h-full min-h-[400px] bg-gray-100 rounded-apple-lg overflow-hidden relative border border-gray-200">
+                        <!-- Placeholder for Map -->
+                        <div class="absolute inset-0 flex items-center justify-center flex-col text-gray-400">
+                            <i data-lucide="map" class="w-12 h-12 mb-4"></i>
+                            <p>Interactive Map Loading...</p>
+                        </div>
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120641.01813133802!2d72.82576785!3d19.0822507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="relative z-10">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary/80 py-20 border-t border-gray-200">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
+                <div>
+                    <a href="#" class="text-2xl font-bold tracking-tight text-primary mb-2 block">SHINENATIVE</a>
+                    <p class="text-gray-500 max-w-sm">Premium property listings for those who value modern living and elegant design.</p>
+                </div>
+                <div class="flex gap-8 text-sm text-gray-600">
+                    <a href="#home" class="hover:text-primary transition-colors">Home</a>
+                    <a href="#properties" class="hover:text-primary transition-colors">Properties</a>
+                    <a href="#about" class="hover:text-primary transition-colors">About</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="bg-white p-2 rounded-full border border-gray-200 hover:text-accent transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="bg-white p-2 rounded-full border border-gray-200 hover:text-accent transition-all"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="bg-white p-2 rounded-full border border-gray-200 hover:text-accent transition-all"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-gray-200 text-sm text-gray-400 flex flex-col md:flex-row justify-between gap-4">
+                <p>&copy; 2024 ShineNative Real Estate. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WA -->
+    <a href="https://wa.me/917574002596?text=Hello%20ShineNative,%20I%20would%20like%20to%20know%20more%20about%20your%20available%20properties." class="fixed bottom-8 right-8 z-[100] bg-[#25D366] text-white p-4 rounded-full shadow-2xl floating-wa transition-transform active:scale-95">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+
+    <script>
+        // Property Data
+        const properties = [
+            { id: 1, title: "Luxury Villa", city: "Mumbai", price: "₹1.8 Cr", bhk: "4BHK", size: "3200 sqft", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, title: "Modern Apartment", city: "Bangalore", price: "₹95 Lakh", bhk: "3BHK", size: "1800 sqft", img: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, title: "Premium Penthouse", city: "Delhi", price: "₹2.5 Cr", bhk: "4BHK", size: "3500 sqft", img: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, title: "Lake View Villa", city: "Udaipur", price: "₹1.4 Cr", bhk: "3BHK", size: "2600 sqft", img: "https://images.unsplash.com/photo-1580587767526-cf3671a0962a?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, title: "City Center Flat", city: "Pune", price: "₹78 Lakh", bhk: "2BHK", size: "1200 sqft", img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, title: "Smart Home Apartment", city: "Hyderabad", price: "₹88 Lakh", bhk: "3BHK", size: "1650 sqft", img: "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, title: "Luxury Farmhouse", city: "Jaipur", price: "₹2.2 Cr", bhk: "5BHK", size: "5000 sqft", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, title: "Beachside Villa", city: "Goa", price: "₹3.1 Cr", bhk: "4BHK", size: "4200 sqft", img: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=600&q=80" },
+            { id: 9, title: "Budget Family Flat", city: "Indore", price: "₹45 Lakh", bhk: "2BHK", size: "900 sqft", img: "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, title: "Premium Residency", city: "Ahmedabad", price: "₹1.1 Cr", bhk: "3BHK", size: "2100 sqft", img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" },
+            { id: 11, title: "Garden Villa", city: "Chandigarh", price: "₹1.6 Cr", bhk: "4BHK", size: "3000 sqft", img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80" },
+            { id: 12, title: "Skyline Apartment", city: "Gurgaon", price: "₹1.3 Cr", bhk: "3BHK", size: "2000 sqft", img: "https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=600&q=80" },
+            { id: 13, title: "Green Valley House", city: "Dehradun", price: "₹90 Lakh", bhk: "3BHK", size: "1700 sqft", img: "https://images.unsplash.com/photo-1512914890251-2f96a9b0bbe2?auto=format&fit=crop&w=600&q=80" },
+            { id: 14, title: "Modern Duplex", city: "Lucknow", price: "₹1.2 Cr", bhk: "4BHK", size: "2400 sqft", img: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=600&q=80" },
+            { id: 15, title: "Elite Condo", city: "Noida", price: "₹1.05 Cr", bhk: "3BHK", size: "1850 sqft", img: "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=600&q=80" },
+            { id: 16, title: "Hill View Villa", city: "Shimla", price: "₹1.7 Cr", bhk: "4BHK", size: "3100 sqft", img: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=600&q=80" },
+            { id: 17, title: "Luxury Studio", city: "Mumbai", price: "₹62 Lakh", bhk: "1BHK", size: "650 sqft", img: "https://images.unsplash.com/photo-1536376074432-8d6405967174?auto=format&fit=crop&w=600&q=80" },
+            { id: 18, title: "Riverside Apartment", city: "Kochi", price: "₹82 Lakh", bhk: "3BHK", size: "1500 sqft", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" },
+            { id: 19, title: "Premium Smart Flat", city: "Surat", price: "₹74 Lakh", bhk: "2BHK", size: "1300 sqft", img: "https://images.unsplash.com/photo-1502672023488-70e25813efdf?auto=format&fit=crop&w=600&q=80" },
+            { id: 20, title: "Urban Heights", city: "Nagpur", price: "₹68 Lakh", bhk: "2BHK", size: "1250 sqft", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
+            { id: 21, title: "Royal Mansion", city: "Bhopal", price: "₹2.8 Cr", bhk: "5BHK", size: "4800 sqft", img: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=600&q=80" },
+            { id: 22, title: "Family Comfort", city: "Patna", price: "₹55 Lakh", bhk: "2BHK", size: "1100 sqft", img: "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=600&q=80" },
+            { id: 23, title: "City View Apartment", city: "Kolkata", price: "₹92 Lakh", bhk: "3BHK", size: "1750 sqft", img: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=600&q=80" },
+            { id: 24, title: "Sunset Villa", city: "Mangalore", price: "₹1.45 Cr", bhk: "4BHK", size: "2600 sqft", img: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80" },
+            { id: 25, title: "Prime Residency", city: "Chennai", price: "₹98 Lakh", bhk: "3BHK", size: "1900 sqft", img: "https://images.unsplash.com/photo-1560448204-603b3fc33ddc?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        // Render Properties
+        const grid = document.getElementById('property-grid');
+        properties.forEach((p, index) => {
+            const waText = encodeURIComponent(`Hello ShineNative Team,\n\nI am interested in this property:\n${p.title}\n\nLocation: ${p.city}\nPrice: ${p.price}\n\nPlease share more details.`);
+            const waUrl = `https://wa.me/917574002596?text=${waText}`;
+
+            const card = document.createElement('div');
+            card.className = 'glass-card rounded-apple-lg overflow-hidden flex flex-col h-full reveal';
+            card.style.transitionDelay = `${(index % 4) * 100}ms`;
+            
+            card.innerHTML = `
+                <div class="relative h-56 overflow-hidden">
+                    <img src="${p.img}" alt="${p.title}" class="property-image w-full h-full object-cover">
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary">
+                        ${p.price}
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="flex items-center gap-1 text-xs text-accent font-semibold uppercase tracking-wider mb-2">
+                        <i data-lucide="map-pin" class="w-3 h-3"></i>
+                        ${p.city}
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">${p.title}</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="flex items-center gap-2 text-sm text-gray-500">
+                            <i data-lucide="bed-single" class="w-4 h-4"></i>
+                            ${p.bhk}
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-500">
+                            <i data-lucide="maximize" class="w-4 h-4"></i>
+                            ${p.size}
+                        </div>
+                    </div>
+
+                    <div class="mt-auto space-y-2">
+                        <button onclick="window.location.href='#contact'" class="w-full py-3 text-sm font-semibold rounded-xl bg-gray-50 border border-gray-100 hover:bg-gray-100 transition-all">
+                            View Details
+                        </button>
+                        <a href="${waUrl}" target="_blank" class="w-full py-3 text-sm font-semibold rounded-xl bg-primary text-white flex items-center justify-center gap-2 hover:bg-accent transition-all shadow-md">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Enquire on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Reveal Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth Navbar Shrink on Scroll
+        window.onscroll = function() {
+            const nav = document.querySelector('nav');
+            if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+                nav.classList.add('h-14');
+                nav.classList.remove('h-16');
+            } else {
+                nav.classList.add('h-16');
+                nav.classList.remove('h-14');
+            }
+        };
+    </script>
+</body>
+</html>
